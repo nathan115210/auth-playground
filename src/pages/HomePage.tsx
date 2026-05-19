@@ -1,5 +1,7 @@
-import { ArrowRight, UserCheck } from 'lucide-react';
+import { ArrowRight, UserCheck, Shield, Zap, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Chapter } from '@/components/home/Chapter';
+import { cn } from '@/lib/utils';
 import type { Page, AuthMode } from '@/types/app';
 import type { UserProfile } from '@/types/auth';
 
@@ -10,85 +12,109 @@ interface HomePageProps {
 
 export function HomePage({ currentUser, onNavigate }: HomePageProps) {
   return (
-    <div className="animate-fade-in">
+    <div className="relative">
+      {/* Background Gradients */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-500/5 rounded-full blur-[100px]" />
+      </div>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 pt-20 pb-24 md:pt-32 md:pb-36 flex flex-col items-center text-center">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto z-10">
+      {/* Chapter 1: The Entry */}
+      <Chapter id="entry" className="pt-32" initialInView={true}>
+        <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs mb-8">
             <span className="bg-indigo-500 text-white font-extrabold px-2 py-0.5 rounded-full text-[10px] tracking-wider uppercase">NEW</span>
-            Deploy Next-Gen Secure Authentication Workflows
+            Unlocking Next-Gen Identity Workflows
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            Seamless Security for <br />
+          <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-white mb-8 leading-tight">
+            The Secure Way to <br />
             <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">
-              Modern Frontend Apps
+              Access the Future
             </span>
           </h1>
 
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            A beautifully structured identity workflow built with React, TypeScript, and Tailwind CSS.
-            Fast mock authentication, user roles, real-time validations, and profile editing — ready to test instantly.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {currentUser ? (
-              <Button
-                onClick={() => onNavigate('profile')}
-                className="px-8 py-4 h-auto bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 flex items-center gap-2 group"
-              >
-                Enter Dashboard
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            ) : (
-              <>
-                <Button
-                  onClick={() => onNavigate('auth', 'signin')}
-                  className="px-8 py-4 h-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 flex items-center gap-2 group"
-                >
-                  Sign In Now
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => onNavigate('auth', 'signup')}
-                  className="px-8 py-4 h-auto bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-800 font-semibold rounded-xl hover:text-white"
-                >
-                  Create Free Account
-                </Button>
-              </>
-            )}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+            <Button
+              onClick={() => onNavigate(currentUser ? 'profile' : 'auth', 'signin')}
+              className="px-10 py-6 h-auto bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold rounded-2xl shadow-2xl shadow-indigo-500/20 flex items-center gap-3 group"
+            >
+              {currentUser ? 'Enter Dashboard' : 'Sign In Now'}
+              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </div>
         </div>
-      </section>
+      </Chapter>
 
-      {/* Sandbox info */}
-      <section className="px-6 py-4 max-w-4xl mx-auto">
-        <div className="bg-indigo-950/40 border border-indigo-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6 shadow-xl">
-          <div className="bg-indigo-500/10 p-4 rounded-xl text-indigo-400 shrink-0">
-            <UserCheck className="w-8 h-8" />
-          </div>
-          <div className="flex-1">
-            <h3 className="text-white font-bold text-lg mb-1">Interactive Sandbox Mode</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Test sign-in directly using pre-registered users. Try dynamic route protection and full layout adaptation.
+      {/* Chapter 2: The Identity */}
+      <Chapter id="identity" className="bg-slate-950/50">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="text-4xl font-bold text-white mb-6">Built for Modern Teams</h2>
+            <p className="text-slate-400 text-lg leading-relaxed mb-8">
+              Experience identity management that moves at the speed of your product. 
+              Real-time validation, dynamic route protection, and seamless profile transitions.
             </p>
-            <div className="flex flex-wrap gap-4 mt-3">
-              <span className="text-xs bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300">
-                Login: <strong className="text-indigo-400">demo@example.com</strong>
-              </span>
-              <span className="text-xs bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300">
-                Password: <strong className="text-indigo-400">password123</strong>
-              </span>
+            <div className="space-y-4">
+              {[
+                { icon: Shield, text: 'Hardened Security Standards', color: 'text-indigo-400' },
+                { icon: Zap, text: 'Instant Feedback & Validations', color: 'text-emerald-400' },
+                { icon: Lock, text: 'Role-Based Access Control', color: 'text-purple-400' },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <div className={cn("p-2 rounded-lg bg-slate-900 border border-slate-800", item.color)}>
+                    <item.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-slate-200 font-medium">{item.text}</span>
+                </div>
+              ))}
             </div>
           </div>
+          <div className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-slate-800 rounded-3xl p-8 relative overflow-hidden aspect-square flex items-center justify-center">
+             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.2)_0%,transparent_70%)]" />
+             <div className="w-32 h-32 bg-indigo-500 rounded-full blur-[40px] animate-pulse" />
+             <UserCheck className="w-24 h-24 text-white relative z-10" />
+          </div>
         </div>
-      </section>
+      </Chapter>
 
+      {/* Chapter 3: The Control */}
+      <Chapter id="control">
+        <div className="bg-indigo-950/30 border border-indigo-500/20 rounded-[3rem] p-12 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-10">
+            <Lock className="w-48 h-48" />
+          </div>
+          
+          <h2 className="text-4xl font-bold text-white mb-4">Step Inside the Flow</h2>
+          <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+            Test the system directly with our interactive sandbox credentials. 
+            No setup required, just pure exploration.
+          </p>
+
+          <div className="inline-flex flex-col sm:flex-row gap-6 p-6 bg-slate-950/80 rounded-2xl border border-slate-800 backdrop-blur-sm mb-12">
+            <div className="text-left">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Email Address</span>
+              <code className="text-indigo-400 font-mono text-lg">demo@example.com</code>
+            </div>
+            <div className="w-px h-12 bg-slate-800 hidden sm:block" />
+            <div className="text-left">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Password</span>
+              <code className="text-indigo-400 font-mono text-lg">password123</code>
+            </div>
+          </div>
+
+          <div>
+            <Button
+              onClick={() => onNavigate('auth', 'signin')}
+              className="bg-white text-slate-950 hover:bg-slate-200 px-12 py-6 h-auto text-xl font-black rounded-2xl transition-transform hover:scale-105 active:scale-95"
+            >
+              Get Started for Free
+            </Button>
+          </div>
+        </div>
+      </Chapter>
+
+      <div className="h-20" />
     </div>
   );
 }
