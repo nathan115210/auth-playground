@@ -1,18 +1,18 @@
 import { useState, useEffect, useRef, RefObject } from 'react';
 
 interface UseIntersectionObserverProps {
-  threshold?: number;
+  threshold?: number | number[];
   rootMargin?: string;
   triggerOnce?: boolean;
 }
 
-export function useIntersectionObserver({
+export function useIntersectionObserver<T extends HTMLElement>({
   threshold = 0.1,
   rootMargin = '0px',
   triggerOnce = true
-}: UseIntersectionObserverProps = {}): [RefObject<HTMLDivElement | null>, boolean] {
+}: UseIntersectionObserverProps = {}): [RefObject<T | null>, boolean] {
   const [isIntersecting, setIntersecting] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<T>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
