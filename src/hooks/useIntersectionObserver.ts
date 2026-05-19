@@ -1,18 +1,23 @@
-import { useState, useEffect, useRef, RefObject } from 'react';
+import { useState, useEffect, useRef, type RefObject } from 'react';
 
 interface UseIntersectionObserverProps {
   threshold?: number | number[];
   rootMargin?: string;
   triggerOnce?: boolean;
+  initialInView?: boolean;
 }
 
 export function useIntersectionObserver<T extends HTMLElement>({
   threshold = 0.1,
   rootMargin = '0px',
-  triggerOnce = true
+  triggerOnce = true,
+  initialInView = false
 }: UseIntersectionObserverProps = {}): [RefObject<T | null>, boolean] {
-  const [isIntersecting, setIntersecting] = useState(false);
+  const [isIntersecting, setIntersecting] = useState(initialInView);
   const ref = useRef<T>(null);
+
+  // Stringify complex dependencies to avoid unnecessary re-renders
+  const thresholdKey = JSON.stringify(threshold);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,7 +41,8 @@ export function useIntersectionObserver<T extends HTMLElement>({
     return () => {
       observer.disconnect();
     };
-  }, [threshold, rootMargin, triggerOnce]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [thresholdKey, rootMargin, triggerOnce]);
 
   return [ref, isIntersecting];
 }
